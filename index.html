@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d7dce5">
+  <title>КуМир Web — школьный алгоритмический язык</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="app">
+  <header class="titlebar"><span class="appmark">К</span><span id="windowTitle">Новая программа — КуМир Web</span><div class="window-controls"><button aria-label="Свернуть">—</button><button aria-label="Развернуть">□</button><button aria-label="Закрыть">×</button></div></header>
+  <nav class="menubar" aria-label="Главное меню">
+    <button data-menu="Программа">Программа</button><button data-menu="Редактирование">Редактирование</button><button data-menu="Вставка">Вставка</button><button data-menu="Выполнение">Выполнение</button><button data-menu="Окна">Окна</button><button data-menu="Практикум">Практикум</button><button data-menu="Робот">Робот</button><button data-menu="Чертёжник">Чертёжник</button><button data-menu="Инфо">Инфо</button>
+  </nav>
+  <div class="toolbar">
+    <button id="newBtn" title="Новая программа (Ctrl+N)">📄</button><button id="openBtn" title="Открыть (Ctrl+O)">📂</button><button id="saveBtn" title="Сохранить (Ctrl+S)">💾</button><i></i>
+    <button id="undoBtn" title="Отменить">↶</button><button id="redoBtn" title="Повторить">↷</button><i></i>
+    <button id="runBtn" class="run" title="Запуск (F9)">▶ Запуск</button><button id="stepBtn" title="Шаг (F8)">▸ Шаг</button><button id="stopBtn" title="Стоп (Esc)">■ Стоп</button><i></i>
+    <button id="robotTabBtn" title="Показать Робота">🤖 Робот</button><button id="drawTabBtn" title="Показать Чертёжника">✎ Чертёжник</button>
+    <input id="fileInput" type="file" accept=".kum,.txt" hidden>
+  </div>
+  <main class="workspace">
+    <section class="panel editor-panel">
+      <div class="panel-heading"><span>Редактор программы</span><span class="panel-actions"><button id="fontDown">A−</button><button id="fontUp">A+</button></span></div>
+      <div class="editor-wrap">
+        <div class="line-numbers" id="lineNumbers">1<br>2<br>3<br>4<br>5</div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Текст программы" wrap="off">использовать Робот
+алг
+нач
+  нц 5 раз
+    вправо
+    закрасить
+  кц
+кон</textarea>
+      </div>
+      <div class="editor-foot"><span id="cursorPos">Строка 1, столбец 1</span><span>КуМир · UTF-8</span></div>
+    </section>
+    <section class="right-stack">
+      <section class="panel executor-panel" id="robotPanel">
+        <div class="panel-heading"><span>Робот — обстановка</span><span class="panel-actions"><button id="resetRobot">Сброс</button><button id="editWorld">✎ Стены</button></span></div>
+        <div class="robot-toolbar"><span class="robot-state" id="robotState">Готов</span><span>Клик по клетке — закрасить · двойной клик — поставить Робота</span></div>
+        <div class="canvas-holder"><canvas id="robotCanvas" width="600" height="420" aria-label="Поле Робота"></canvas></div>
+        <div class="direction-pad"><button data-move="up">↑</button><button data-move="left">←</button><button data-move="paint">■</button><button data-move="right">→</button><button data-move="down">↓</button></div>
+      </section>
+      <section class="panel executor-panel hidden" id="drawPanel">
+        <div class="panel-heading"><span>Чертёжник — поле рисования</span><span class="panel-actions"><button id="clearDrawing">Очистить</button></span></div>
+        <div class="canvas-holder"><canvas id="drawCanvas" width="600" height="420" aria-label="Поле Чертёжника"></canvas></div>
+      </section>
+      <section class="panel output-panel">
+        <div class="panel-heading"><span>Вывод и сообщения</span><span class="panel-actions"><button id="clearOutput">Очистить</button></span></div>
+        <pre id="output" aria-live="polite">Добро пожаловать в КуМир Web.\nНажмите F9 или «Запуск», чтобы выполнить программу.</pre>
+      </section>
+    </section>
+  </main>
+  <footer class="statusbar"><span id="statusText">Готово</span><span>Школьный алгоритмический язык</span><span id="runStatus">Ожидание</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
